@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePulse Academy — Zamonaviy Dasturlash Maktabi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Fon effekti (Zarrachalar) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigatsiya -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Code<span>Pulse</span></a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#courses">Kurslar</a>
+                <a href="#stats">Natijalar</a>
+                <a href="#faq">Savollar</a>
+                <button class="btn-primary open-modal">Ro'yxatdan o'tish</button>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">☰</div>
+        </div>
+    </header>
+
+    <!-- Asosiy qism (Hero) -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text reveal">
+                <span class="badge">⚡ Yangi guruhlarga qabul ochiq</span>
+                <h1>Kelajak kasbini <span class="gradient-text">0 dan</span> professional darajagacha o'rganing</h1>
+                <p>Amaliy loyihalar, kuchli mentorlar va real IT kompaniyalar talabiga mos dasturlar orqali dasturchiga aylaning.</p>
+                <div class="hero-btns">
+                    <button class="btn-primary open-modal">Bepul darsga yozilish</button>
+                    <a href="#courses" class="btn-outline">Kurslarni ko'rish</a>
+                </div>
+            </div>
+
+            <!-- Interaktiv Terminal -->
+            <div class="terminal-window reveal">
+                <div class="terminal-header">
+                    <div class="dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="terminal-title">academy.js</span>
+                    <button id="runCodeBtn" class="run-btn">▶ Run</button>
+                </div>
+                <div class="terminal-body">
+                    <pre><code id="typewriter"></code><span class="cursor">|</span></pre>
+                    <div id="terminalOutput" class="terminal-output"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistika -->
+    <section id="stats" class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-card reveal">
+                <h2 class="counter" data-target="1450">0</h2>
+                <p>Muvaffaqiyatli bitiruvchilar</p>
+            </div>
+            <div class="stat-card reveal">
+                <h2 class="counter" data-target="87">0</h2>
+                <p>Ishga joylashish ko'rsatkichi (%)</p>
+            </div>
+            <div class="stat-card reveal">
+                <h2 class="counter" data-target="24">0</h2>
+                <p>Senior darajadagi mentorlar</p>
+            </div>
+            <div class="stat-card reveal">
+                <h2 class="counter" data-target="60">0</h2>
+                <p>Real amaliy loyihalar</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kurslar -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Ommabop <span class="gradient-text">Yo'nalishlar</span></h2>
+                <p>O'zingizga mos zamonaviy kasbni tanlang</p>
+            </div>
+
+            <!-- Filtr tugmalari -->
+            <div class="filter-tabs reveal">
+                <button class="tab-btn active" data-filter="all">Barchasi</button>
+                <button class="tab-btn" data-filter="frontend">Frontend</button>
+                <button class="tab-btn" data-filter="backend">Backend</button>
+                <button class="tab-btn" data-filter="cpp">C++ & Algoritmlar</button>
+                <button class="tab-btn" data-filter="mobile">Mobile</button>
+            </div>
+
+            <!-- Kurs kartochkalari -->
+            <div class="courses-grid" id="coursesGrid">
+                <div class="course-card reveal" data-category="frontend">
+                    <div class="course-tag">6 oy</div>
+                    <h3>Frontend React & Next.js</h3>
+                    <p>HTML, CSS, JavaScript, TypeScript va zamonaviy veb-ilovalar arxitekturasi.</p>
+                    <div class="course-footer">
+                        <span class="price">900 000 so'm/oy</span>
+                        <button class="btn-sm open-modal" data-course="Frontend React">Yozilish</button>
+                    </div>
+                </div>
+
+                <div class="course-card reveal" data-category="backend">
+                    <div class="course-tag">7 oy</div>
+                    <h3>Python & Django Backend</h3>
+                    <p>Ma'lumotlar bazasi, REST API, Telegram botlar va yuqori yuklamali serverlar.</p>
+                    <div class="course-footer">
+                        <span class="price">950 000 so'm/oy</span>
+                        <button class="btn-sm open-modal" data-course="Python Backend">Yozilish</button>
+                    </div>
+                </div>
+
+                <div class="course-card reveal" data-category="cpp">
+                    <div class="course-tag">5 oy</div>
+                    <h3>C++ & Algoritmlar (Foundation)</h3>
+                    <p>Dasturlash poydevori, ma'lumotlar tuzilmasi, olimpiada masalalari va Qt GUI.</p>
+                    <div class="course-footer">
+                        <span class="price">750 000 so'm/oy</span>
+                        <button class="btn-sm open-modal" data-course="C++ & Algoritmlar">Yozilish</button>
+                    </div>
+                </div>
+
+                <div class="course-card reveal" data-category="mobile">
+                    <div class="course-tag">6 oy</div>
+                    <h3>Flutter Mobile Dasturlash</h3>
+                    <p>Bitta kod bazasi orqali ham Android, ham iOS uchun tezkor mobil ilovalar yaratish.</p>
+                    <div class="course-footer">
+                        <span class="price">1 000 000 so'm/oy</span>
+                        <button class="btn-sm open-modal" data-course="Flutter Mobile">Yozilish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (Savol-javoblar) -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Ko'p beriladigan <span class="gradient-text">savollar</span></h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question">Dasturlashni boshlash uchun oldindan bilim kerakmi? <span>+</span></button>
+                    <div class="faq-answer">
+                        <p>Yo'q, barcha kurslarimiz mutlaqo noldan boshlanadi. Kompyuterdan foydalanishning boshlang'ich ko'nikmalari yetarli.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">Darslar qay tartibda olib boriladi? <span>+</span></button>
+                    <div class="faq-answer">
+                        <p>Haftasiga 3 kun 2 soatdan asosiy darslar va qo'shimcha ravishda mentorlar bilan amaliy (support) mashg'ulotlar o'tkaziladi.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">Kurs yakunida sertifikat va ishga kirishda yordam beriladimi? <span>+</span></button>
+                    <div class="faq-answer">
+                        <p>Ha, bitiruvchilarga maxsus sertifikat beriladi hamda portfolio tayyorlash va hamkor IT kompaniyalarga suhbatga yo'naltirishda ko'maklashamiz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ro'yxatdan o'tish Modali -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h3>Bepul sinov darsiga yoziling</h3>
+            <p>Ma'lumotlaringizni qoldiring, operatorlarimiz tez orada bog'lanishadi.</p>
+            <form id="registerForm">
+                <input type="text" id="userName" placeholder="Ismingiz" required>
+                <input type="tel" id="userPhone" placeholder="+998 90 123 45 67" required>
+                <select id="courseSelect">
+                    <option value="Frontend React">Frontend React & Next.js</option>
+                    <option value="Python Backend">Python & Django Backend</option>
+                    <option value="C++ & Algoritmlar">C++ & Algoritmlar</option>
+                    <option value="Flutter Mobile">Flutter Mobile Dasturlash</option>
+                </select>
+                <button type="submit" class="btn-primary full-width">Ariza yuborish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Xabarnoma (Toast) -->
+    <div id="toast" class="toast">✅ Arizangiz muvaffaqiyatli qabul qilindi!</div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 CodePulse Academy. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
